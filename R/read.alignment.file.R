@@ -23,7 +23,7 @@ read.alignment.file <- function(aas_file=NULL, alignment_format="fasta") {
 
     if (!is.null(a)) {
 
-        a$seq <- sapply(1:length(a$seq), function(i) toupper(a$seq)[i])
+        a$seq <- sapply(seq_along(a$seq), function(i) toupper(a$seq)[i])
 
         if (length(table(nchar(a$seq))) > 1) {
 

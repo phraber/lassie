@@ -21,7 +21,7 @@ resample.swarmset <- function(SST, n_replicates=100) {
 	    which(SST$working_swarm$is_viable & 
 		!SST$working_swarm$seq_allcolumns %in% included_seqs)])
 
-    pool_for_resampling <- sort(sapply(1:length(distinct_sequences), 
+    pool_for_resampling <- sort(sapply(seq_along(distinct_sequences), 
 	function(i) min(which(SST$working_swarm$is_viable & 
 	    SST$working_swarm$seq_allcolumns == 
 	        distinct_sequences[i]))))
@@ -72,7 +72,7 @@ resample.swarmset <- function(SST, n_replicates=100) {
 #	for (i in 1:force_includes)
 #	    random_swarm <- add.clone(force_includes[i], random_swarm, "a")
 
-    for (i in 1:length(resampled_set))
+    for (i in seq_along(resampled_set))
 	random_swarm <- add.clone(resampled_set[i], random_swarm, "b")
 
     random_swarm$initial_n_variants = 

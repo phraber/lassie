@@ -47,7 +47,7 @@ plot.tf.loss = function(S,
 		bg='white', horizontal=F)
 	}
 
-	layout(matrix(c(1:length(colnames(S$tf_loss)[-1])), ncol=1))
+	layout(matrix(c(seq_along(colnames(S$tf_loss)[-1])), ncol=1))
 
 	if (!is.null(my_palette))
 	    palette(my_palette)
@@ -69,6 +69,6 @@ plot.tf.loss = function(S,
 	dev.off()
 
 	if (verbose)
-	    system(paste("open", out_file))
+	    open_plotfile(out_file)
     }
 }

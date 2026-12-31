@@ -4,7 +4,7 @@ create.refseq.lut <- function(S, aa) {
     if (class(S) != "swarmtools")
         stop("ERROR: Please pass a swarmtools object to create.refseq.lut()")
 
-    aln <- c(1:length(aa))
+    aln <- c(seq_along(aa))
 
     l <- rep(NA, length(aa))
     r <- rep(NA, length(aa))
@@ -13,7 +13,7 @@ create.refseq.lut <- function(S, aa) {
     R <- 1
 
     # there must be an efficient alternative!
-    for (i in 1:length(aa)) {
+    for (i in seq_along(aa)) {
 
 	if (aa[i] != "-") L = L + 1
 

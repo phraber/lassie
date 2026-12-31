@@ -6,7 +6,7 @@ update.variant.counts <- function(new_clone, WS) {
 #	concatamer_id = concatamer_id[1]
 #    } # stop here?  or iterate over arguments?
 
-    for (s in 1:ncol(WS$dot_concatamer))
+    for (s in seq_len(ncol(WS$dot_concatamer)))
         WS$variant_counts[WS$dot_concatamer[new_clone, s], s] = 0
 
     WS

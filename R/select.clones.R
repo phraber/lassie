@@ -6,30 +6,30 @@ select.clones <- function(aln_allcolumns, tf_index, aln_concatamer,
     dot_concatamer <- dotify.matrix(aln_concatamer, 
 	aln_concatamer[tf_index, ], as_logical=F)
 
-    hd_to_tf_concatamer <- sapply(1:nrow(dot_concatamer), function(i) 
+    hd_to_tf_concatamer <- sapply(seq_len(nrow(dot_concatamer)), function(i) 
 	length(which(dot_concatamer[i,] != ".")) )
     names(hd_to_tf_concatamer) <- rownames(aln_concatamer)
 
-    seq_allcolumns <- sapply(1:nrow(aln_allcolumns), function(i) 
+    seq_allcolumns <- sapply(seq_len(nrow(aln_allcolumns)), function(i) 
 	seqinr::c2s(aln_allcolumns[i,]) )
     names(seq_allcolumns) <- rownames(aln_allcolumns)
 
     dot_allcolumns <- dotify.matrix(aln_allcolumns, 
 	aln_allcolumns[tf_index, ], as_logical=F)
 
-    n_stops <- sapply(1:nrow(dot_allcolumns), function(i) 
+    n_stops <- sapply(seq_len(nrow(dot_allcolumns)), function(i) 
 	length(which(dot_allcolumns[i,]=="Z" | dot_allcolumns[i,]=="*" | 
 	    dot_allcolumns[i,]=="#" | dot_allcolumns[i,]=="X")))
 
-    seq_concatamer <- sapply(1:nrow(aln_concatamer), function(i) 
+    seq_concatamer <- sapply(seq_len(nrow(aln_concatamer)), function(i) 
 	seqinr::c2s(aln_concatamer[i,]) )
     names(seq_concatamer) <- rownames(aln_concatamer)
 
-    dotseq_concatamer <- sapply(1:nrow(dot_concatamer), function(i) 
+    dotseq_concatamer <- sapply(seq_len(nrow(dot_concatamer)), function(i) 
 	seqinr::c2s(dot_concatamer[i,]) )
     names(dotseq_concatamer) <- rownames(dot_concatamer)
 
-    hd_to_tf_allcolumns <- sapply(1:nrow(dot_allcolumns), function(i) 
+    hd_to_tf_allcolumns <- sapply(seq_len(nrow(dot_allcolumns)), function(i) 
 	length(which(dot_allcolumns[i,] != ".")) )
     names(hd_to_tf_allcolumns) <- rownames(aln_allcolumns)
 
@@ -117,8 +117,11 @@ select.clones <- function(aln_allcolumns, tf_index, aln_concatamer,
 		working_swarm <- add.clone(j, working_swarm, "given")
 
         # count variants available for curr.t, i.e. on the "supply" side
+	# NB: without drop=FALSE a single selected site makes this a vector,
+	# which tabulate.variants() then transposes into a one-row table whose
+	# columns are sequence names rather than sites.
 	variant_supply <- 
-	    tabulate.variants(working_swarm$dot_concatamer[t_rows, ], 
+	    tabulate.variants(working_swarm$dot_concatamer[t_rows, , drop=FALSE], 
 		sequence_multiplicity=trows_multiplicity,
 		omit_singletons=F, 
 		min_counts=min_counts,
@@ -144,7 +147,13 @@ select.clones <- function(aln_allcolumns, tf_index, aln_concatamer,
 		 next
 	     } else {
 
-		 available_variants = names(sort(which(working_swarm$variant_counts[, site] > 0),
+		 # NB: this used to sort which(...), i.e. the row indices of
+		 # the nonzero entries, so the counts never entered and the
+		 # order was reverse-alphabetical by amino acid rather than
+		 # "most abundant first" as intended just above.
+		 site_counts = working_swarm$variant_counts[, site]
+
+		 available_variants = names(sort(site_counts[site_counts > 0],
 			 decreasing=T))
 
 		 message(paste0("  Checking for mutations in column", 
@@ -254,7 +263,7 @@ select.clones <- function(aln_allcolumns, tf_index, aln_concatamer,
 
 				    } else {
 
-				        for (i in 1:length(table_allcolumns))
+				        for (i in seq_along(table_allcolumns))
 
 					  message(paste(table_allcolumns[[i]], 
 					    names(table_allcolumns)[i]), '\n')

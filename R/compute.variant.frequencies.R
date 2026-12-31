@@ -9,8 +9,13 @@ compute.variant.frequencies <- function(S, min_variant_count, conf_int,
         stop("ERROR: Please pass a swarmtools object to compute.variant.frequencies()")
 
     # if the package is not installed, simply ignore the argument and proceed
-#    if (conf_int) 
-#	conf_int = require(binom)
+    # NB: binom is in Suggests, so its use has to be guarded; without this
+    # conf_int=TRUE failed inside plot.variant.frequency() instead.
+    if (conf_int && !requireNamespace("binom", quietly=TRUE)) {
+	message(paste("NOTE: the 'binom' package is not installed, so",
+	    "confidence intervals will not be drawn."))
+	conf_int = FALSE
+    }
 
     # site_ns is the denominator for computing frequencies.
     # this does not equal the sum of each variant frequency, particularly
@@ -27,7 +32,7 @@ compute.variant.frequencies <- function(S, min_variant_count, conf_int,
 	    ncol=1)
 	rownames(site_ns) <- unique(S$timepoint_per_sequence)
 
-	for (i in 1:length(S$timepoint_per_sequence))
+	for (i in seq_along(S$timepoint_per_sequence))
 	    site_ns[S$timepoint_per_sequence[i]] <- site_ns[S$timepoint_per_sequence[i]] + 
 	        S$sequence_multiplicity[i]
 
@@ -37,7 +42,7 @@ compute.variant.frequencies <- function(S, min_variant_count, conf_int,
     }
 
     # slice through alignment, one column (selected site) at a time
-    for (i in 1:length(S$selected_sites$aln)) {
+    for (i in seq_along(S$selected_sites$aln)) {
 
         my.sitenum <- NULL
 	if (number_sites) my.sitenum = i

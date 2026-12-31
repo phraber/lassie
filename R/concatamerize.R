@@ -7,5 +7,7 @@ concatamerize <- function(aln_allcolumns, selected_sites) {
     if (any(selected_sites > ncol(aln_allcolumns)))
 	stop("ERROR in concatamerize(): selected sites extend beyond input alignment")
 
-    aln_allcolumns[, selected_sites]
+    # NB: without drop=FALSE a single selected site gives a vector, and
+    # every caller treats the result as a matrix.
+    aln_allcolumns[, selected_sites, drop = FALSE]
 }

@@ -19,7 +19,7 @@ rewrite.custom.colors <- function(x, old_file) {
 # suppress listing sites not listed among selected sites, because to do so can clash with valid renumbered site colors
     selected_rows = rep(F, length(colors_in))
 
-    for (i in 1:length(colors_in)) {
+    for (i in seq_along(colors_in)) {
 
 	if (grepl(":", colors_in[i])) {
 	    # row should be a color name
