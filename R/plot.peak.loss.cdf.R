@@ -8,6 +8,11 @@ plot.peak.loss.cdf = function(S1, S2=NULL, plotfile_type='pdf', verbose=T,
     if (!is.null(S2) & class(S2) != "swarmtools")
         stop("ERROR: Please pass a swarmtools object for S2 to plot.peak.loss.cdf()!")
 
+    # NB: none of the branches below is guaranteed to assign my_prefix
+    # (swarmtools() defines neither aas_prefix, ptid nor region), so give
+    # it a default rather than fail with "object 'my_prefix' not found".
+    my_prefix <- "lassie"
+
     if (is.null(S2)) {
 	if (is.null(S1$aas_prefix)) {
 	    if (!is.null(S1$ptid)) {

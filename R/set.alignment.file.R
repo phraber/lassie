@@ -21,6 +21,13 @@ set.alignment.file <- function(S, f, pngs2o=NULL,
     if (!file.exists(f))
         stop(paste0("ERROR: Specified file '", f, "' does not exist."))
 
+    # NB: test before assigning to S$aas_file, otherwise the comparison
+    # below is always FALSE and the stale alignment is never discarded.
+    if (is.null(S$aas_file) || f != S$aas_file) {
+	S$aas_aln = NULL
+	S$refseq_lut = NULL
+    }
+
     S$aas_file = f
 
     if (!alignment_format %in% c("fasta", "clustal", "phylip", "msf", "mase"))
@@ -31,11 +38,6 @@ set.alignment.file <- function(S, f, pngs2o=NULL,
     if (!is.null(pngs2o))
 	if (is.logical(pngs2o))
 	    S$pngs2o = pngs2o
-
-    if (f != S$aas_file) {
-	S$aas_aln = NULL
-	S$refseq_lutd_aln = NULL
-    }
 
     S <- prep.aln(S)
 

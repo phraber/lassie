@@ -21,7 +21,9 @@ set.alignment <- function(S, a, f) {
 
     if (!is.null(a)) { 
         if (!is.null(S$aas_aln)) {
-            if (a != S$aas_aln) {
+            # NB: `a != S$aas_aln` compares two matrices element-wise,
+            # which is an error when used as a condition.
+            if (!identical(a, S$aas_aln)) {
 
 # pth - 01142016
 #                warning("WARNING: Changing alignment.\n")

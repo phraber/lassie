@@ -22,7 +22,7 @@ plot.variant.frequency <- function(site.freqs, site.counts, n_sequenced,
     if (is.vector(site.counts) || (is.array(site.counts) && 
                                   (length(dim(site.counts)) == 1))) {
         site.counts <- cbind(site.counts)
-        colnames(site.freqs) <- tf_aa
+        colnames(site.counts) <- tf_aa
     }
 
     plot.counts <- site.counts

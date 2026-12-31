@@ -22,7 +22,9 @@ pngs2o <- function(x=NULL) {
     if (is.null(x))
         x
 
-    if (is.vector(x) & class(x) == "character") {
+    # NB: class(x) can be longer than 1 (e.g. a matrix), which is an error
+    # when used as a condition since R 4.2.
+    if (is.vector(x) && is.character(x)) {
 
         if (length(x) == 1) { # one string
 

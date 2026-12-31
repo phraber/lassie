@@ -8,13 +8,17 @@ plot.tf.loss = function(S,
     if (class(S) != "swarmtools")
         stop("ERROR: Please pass a swarmtools object to plot.tf.loss()!")
 
+    # NB: as in plot.peak.loss.cdf(), the branches below can leave
+    # my_prefix unassigned.
+    my_prefix <- "lassie"
+
     if (is.null(outfile_prefix)) {
 
         if (is.null(S$aas_prefix)) {
 
 	    if (!is.null(S$ptid)) {
 
-	        if (!is.null(S$my_region)) {
+	        if (!is.null(S$region)) {
 		    my_prefix = paste0(S$ptid, "-", S$region, '-')
 	        } else {
 		    my_prefix = paste0(S$ptid, "-")
@@ -28,7 +32,7 @@ plot.tf.loss = function(S,
 	my_prefix = outfile_prefix
     }
 
-    for (i in length(S$tf_loss_cutoff)) {
+    for (i in seq_along(S$tf_loss_cutoff)) {
 
 	out_file=paste0(my_prefix, '-', S$tf_loss_cutoff[i], '.',plotfile_type)
 
