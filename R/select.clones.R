@@ -117,8 +117,11 @@ select.clones <- function(aln_allcolumns, tf_index, aln_concatamer,
 		working_swarm <- add.clone(j, working_swarm, "given")
 
         # count variants available for curr.t, i.e. on the "supply" side
+	# NB: without drop=FALSE a single selected site makes this a vector,
+	# which tabulate.variants() then transposes into a one-row table whose
+	# columns are sequence names rather than sites.
 	variant_supply <- 
-	    tabulate.variants(working_swarm$dot_concatamer[t_rows, ], 
+	    tabulate.variants(working_swarm$dot_concatamer[t_rows, , drop=FALSE], 
 		sequence_multiplicity=trows_multiplicity,
 		omit_singletons=F, 
 		min_counts=min_counts,

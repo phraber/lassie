@@ -504,8 +504,16 @@ def resource_string( modulename, resource, basefilename = None):
     if pkg_resources : 
         return pkg_resources.resource_string(modulename, resource)    
     
-    f = resource_stream( modulename, resource, basefilename)
-    return f.read()
+    # NB: read bytes, so that this returns the same type as the
+    # pkg_resources branch above.  In text mode the callers' .decode()
+    # raises AttributeError, which broke every weblogo format wherever
+    # setuptools (pkg_resources) is not installed.
+    f = open( resource_filename( modulename, resource, basefilename), 'rb')
+
+    try :
+        return f.read()
+    finally :
+        f.close()
     
 def resource_stream( modulename, resource, basefilename = None):
     """Locate and return a resource as a stream.
