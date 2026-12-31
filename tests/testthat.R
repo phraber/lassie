@@ -1,4 +1,4 @@
 library(testthat)
-#library(lassie)
+library(lassie)
 
 test_check("lassie")

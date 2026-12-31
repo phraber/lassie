@@ -20,14 +20,14 @@ compute.tf.loss <- function(is_tf, n_seqs_per_timepoint=NULL, timepoint_per_sequ
     # tf_loss matrix has one row per site and one column per timepoint sampled
 
     # iterate over timepoints
-    for (i in 1:length(n_seqs_per_timepoint)) {
+    for (i in seq_along(n_seqs_per_timepoint)) {
 
         # work on subset of rows from timepoint t 
         this_tf <- subset(is_tf, 
             timepoint_per_sequence == names(n_seqs_per_timepoint)[i])
 
         if (nrow(this_tf) > 0)
-            tf_freqs[, i] <- sapply(1:ncol(this_tf), function(j)
+            tf_freqs[, i] <- sapply(seq_len(ncol(this_tf)), function(j)
                 length(which(this_tf[, j] == T)) /  # offending line
                 length(which(!is.na(this_tf[ ,j]))))
     }

@@ -17,7 +17,7 @@ dotify.matrix <- function(aln_mat, tfseq_vector, as_logical=TRUE) {
 
 	out_matrix <- matrix(NA, nrow=nrow(aln_mat), ncol=ncol(aln_mat))
 
-	for (i in 1:ncol(aln_mat)) {
+	for (i in seq_len(ncol(aln_mat))) {
 
             try(out_matrix[which(aln_mat[ ,i] != tfseq_vector[i]), i] <- F)
             try(out_matrix[which(aln_mat[ ,i] == tfseq_vector[i]), i] <- T)
@@ -30,14 +30,14 @@ dotify.matrix <- function(aln_mat, tfseq_vector, as_logical=TRUE) {
 # NB: this changes concatemerized column names; 
 #     use as_logical=F for dot_concatamer 
 
-	colnames(out_matrix) <- sapply(1:ncol(aln_mat), function(i) 
+	colnames(out_matrix) <- sapply(seq_len(ncol(aln_mat)), function(i) 
 	    paste0(tfseq_vector[i], i))
 
     } else {
 
 	out_matrix = aln_mat
 
-	for (i in 1:ncol(aln_mat))
+	for (i in seq_len(ncol(aln_mat)))
 	    if (any(aln_mat[, i] == tfseq_vector[i]))
                 out_matrix[which(aln_mat[ , i] == tfseq_vector[i]), i] = "."
     }    

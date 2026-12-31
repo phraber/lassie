@@ -8,6 +8,6 @@
 #' @export
 vgrepl <- function(patterns, x) {
     # search a vector for multiple patterns at once
-    sapply(1:length(patterns), function(y)
+    sapply(seq_along(patterns), function(y)
 	grepl(patterns[y], x, ignore.case=T))
 }

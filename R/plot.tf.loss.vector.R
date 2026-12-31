@@ -35,7 +35,7 @@ plot.tf.loss.vector <- function(tf_loss_vector,
 	    tf_loss_vector >= tf_loss_cutoff)] = 4
     }
 
-    plot(c(1:length(tf_loss_vector)), tf_loss_vector, xlab='', ylab='', 
+    plot(c(seq_along(tf_loss_vector)), tf_loss_vector, xlab='', ylab='', 
 	type='n', xlim=x_lim, ylim=y_lim, frame.plot=F, yaxt='n')
 
  	annotate.region(tf_loss_cutoff=tf_loss_cutoff, 

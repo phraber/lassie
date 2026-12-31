@@ -16,7 +16,7 @@ compute.whenup <- function(tf_loss_matrix, how.far.up = 33) {
 
     whenup = rep(NA, nrow(tf_loss_matrix))
 
-    for (i in 1:nrow(tf_loss_matrix))
+    for (i in seq_len(nrow(tf_loss_matrix)))
         if (any(tf_loss_matrix[i, ] >= how.far.up))
             whenup[i] = 
                 colnames(tf_loss_matrix)[ min(which(tf_loss_matrix[i, ] 

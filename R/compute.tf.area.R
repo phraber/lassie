@@ -10,7 +10,7 @@ compute.tf.area <- function(tf_loss_matrix, invert=F) {
 
     tf_area = rep(NA, nrow(tf_loss_matrix))
 
-    for (i in 1:nrow(tf_loss_matrix)) {
+    for (i in seq_len(nrow(tf_loss_matrix))) {
         if (invert) {
             tf_area[i] = sum(tf_loss_matrix[i,] * deltaT, na.rm=T)
         } else {

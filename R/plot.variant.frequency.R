@@ -31,16 +31,28 @@ plot.variant.frequency <- function(site.freqs, site.counts, n_sequenced,
 
     x.values <- as.numeric(gsub("[A-Z]", "", rownames(site.freqs), ignore.case=T))
     x.max = ifelse(is.null(max.time), max(x.values), max.time)
-    x.min = ifelse(is_tf_hidden, min(x.values[-tf_index]), min(x.values))
+    # NB: ifelse() evaluates both branches, so x.values[-tf_index] ran even
+    # when the TF was shown.
+    x.min = if (is_tf_hidden) min(x.values[-tf_index]) else min(x.values)
 
     panel.xlim <- c(x.min, x.max)
 
-    if (!is.null(max.time)) {
-        if (any(x.values > max.time)) {
-            plot.freqs <- plot.freqs[-which(x.values > max.time), ]
-            plot.counts <- plot.counts[-which(x.values > max.time), ]
-            n_sequenced <- n_sequenced[-which(x.values > max.time)]
-        }
+    # NB: both filters below used to index with row numbers computed from
+    # the unfiltered table, so once a timepoint had been dropped above
+    # max.time, the -tf_index step removed the wrong row.  Build one set of
+    # rows to keep and apply it once.
+    keep.rows <- seq_along(x.values)
+
+    if (!is.null(max.time))
+        keep.rows <- keep.rows[x.values[keep.rows] <= max.time]
+
+    if (is_tf_hidden)
+        keep.rows <- setdiff(keep.rows, tf_index)
+
+    if (length(keep.rows) < length(x.values)) {
+        plot.freqs <- plot.freqs[keep.rows, , drop = FALSE]
+        plot.counts <- plot.counts[keep.rows, , drop = FALSE]
+        n_sequenced <- n_sequenced[keep.rows]
     }
     if (is.vector(plot.freqs) || (is.array(plot.freqs) && 
                                   (length(dim(plot.freqs)) == 1))) {
@@ -51,11 +63,6 @@ plot.variant.frequency <- function(site.freqs, site.counts, n_sequenced,
                                    (length(dim(plot.counts)) == 1))) {
             plot.counts <- cbind(plot.counts)
             colnames(plot.counts) <- colnames(site.counts)[1]
-    }
-    if (is_tf_hidden) {
-        plot.freqs <- plot.freqs[-tf_index, ]
-        plot.counts <- plot.counts[-tf_index, ]
-        n_sequenced <- n_sequenced[-tf_index]
     }
     if (is.vector(plot.freqs) || (is.array(plot.freqs) && 
                                   (length(dim(plot.freqs)) == 1))) {
@@ -135,7 +142,7 @@ plot.variant.frequency <- function(site.freqs, site.counts, n_sequenced,
             plot.counts[1, which(colnames(plot.counts) == tf_aa)] = tmp.n_sequenced[1] # this too is riddled with assumptions
         }
 
-        for (variant in c(1:ncol(plot.freqs))) {
+        for (variant in c(seq_len(ncol(plot.freqs)))) {
 
             panel.bgcolor = seqinr::col2alpha(panel.colors[variant], alpha=1/5)
 
@@ -178,21 +185,21 @@ plot.variant.frequency <- function(site.freqs, site.counts, n_sequenced,
         }
     }
 
-    for (variant in 1:ncol(plot.freqs))
+    for (variant in seq_len(ncol(plot.freqs)))
         lines(x.values, plot.freqs[, variant], 
               col=panel.colors[variant], lwd=1,
               lty=ifelse(colnames(plot.freqs)[variant] == tf_aa, 2, 1))
 # show TF form as dashed line
 
     # dots accent the measured observations
-    for (variant in 1:ncol(plot.freqs))
+    for (variant in seq_len(ncol(plot.freqs)))
         points(x.values, plot.freqs[, variant],
                col=panel.colors[variant], pch=21, 
                bg='white', 
                cex=1/3, lwd=0)
 
     # legend below plot
-    panel.xpos = c(1:ncol(plot.freqs)-1/2) * 
+    panel.xpos = c(seq_len(ncol(plot.freqs))-1/2) * 
         (panel.xlim[2]-panel.xlim[1])/(ncol(plot.freqs))
 
     if (!is.null(colnames(plot.freqs)))
@@ -211,38 +218,31 @@ plot.variant.frequency <- function(site.freqs, site.counts, n_sequenced,
         HXB2.position <- as.numeric(gsub("^[A-Za-z]", "", gsub("[a-z]$", "",
                                     unlist(strsplit(site_name, " "))[[1]])))
 
-        my.features = NULL
+        # NB: these lookups used to be unguarded, so position 1 selected
+        # nothing and the last position was a subscript error.
+        features.at <- function(i)
+            if (!is.na(i) && i >= 1 && i <= nrow(env.features) &&
+                any(env.features[i, ]))
+                colnames(env.features)[which(env.features[i, ])] else NULL
 
-        if (any(env.features[HXB2.position, ])) {
+        # NB: `ifelse(length(x) > 2, sample(x, 2), x)` returned a single
+        # element, because ifelse() is vectorized over the test, and
+        # sample() made the figure differ between runs.  Take the first two
+        # in sorted order instead.
+        first.two <- function(x) paste(head(sort(x), 2), collapse=",")
 
-            my.features <- 
-                colnames(env.features)[which(env.features[HXB2.position, ])]
-
-            if (!is.null(my.features))
-                mtext(paste(sort(ifelse(length(my.features) > 2,
-			    sample(my.features, 2), my.features)), 
-			collapse=","), 
-                    font=2, side=3, line=1/4, adj=1, padj=0, cex=6/12, 
-                      family='Courier')
-        }
-
-        my.features.L = NULL
-        my.features.R = NULL
-
-        if (any(env.features[HXB2.position-1, ]))
-            my.features.L <- 
-            colnames(env.features)[which(env.features[HXB2.position-1, ])]
-
-        if (any(env.features[HXB2.position+1, ]))
-            my.features.R <- 
-            colnames(env.features)[which(env.features[HXB2.position+1, ])]
-
-        my.features = unique(c(my.features.L, my.features.R))
+        my.features <- features.at(HXB2.position)
 
         if (!is.null(my.features))
-            mtext(paste(sort(ifelse(length(my.features) > 2,
-			    sample(my.features, 2), my.features)), 
-		    collapse=","), 
+            mtext(first.two(my.features),
+                font=2, side=3, line=1/4, adj=1, padj=0, cex=6/12,
+                  family='Courier')
+
+        my.features = unique(c(features.at(HXB2.position-1),
+                               features.at(HXB2.position+1)))
+
+        if (!is.null(my.features))
+            mtext(first.two(my.features),
 		font=1, side=3, line=0, adj=1, padj=1, cex=6/12, 
                 family='Courier', col='grey35')
 

@@ -72,7 +72,7 @@ create.timepoint.parser <- function(field.sep, field.num) {
                 tmp.matches <- gregexpr(field.sep, in.vec, fixed=T))
 
             # now review for imminent parse failures
-            n.fields <- sapply(1:length(testing.matches), function(i)
+            n.fields <- sapply(seq_along(testing.matches), function(i)
                 1 + length(testing.matches[[i]]))
 
             if (any(n.fields < field.num))
@@ -85,7 +85,7 @@ create.timepoint.parser <- function(field.sep, field.num) {
 
         out.vec <- rep(NA, length(in.vec))
 
-        for (i in 1:length(in.vec))
+        for (i in seq_along(in.vec))
             if (length(unlist(strsplit(in.vec[i], field.sep, fixed=T))) 
 		    >= field.num)
                 out.vec[i] = unlist(strsplit(in.vec[i], field.sep, 

@@ -89,7 +89,7 @@ plot.peak.loss.cdf = function(S1, S2=NULL, plotfile_type='pdf', verbose=T,
 	adj=c(0,0/2), cex=9/12)
 
     n_sites = length(S1$peak_tf_loss)
-    n_selected = sapply(1:length(S1$tf_loss_cutoff), function(i) 
+    n_selected = sapply(seq_along(S1$tf_loss_cutoff), function(i) 
 	length(which(S1$peak_tf_loss >= S1$tf_loss_cutoff[i])))#closed interval
     p_selected = n_selected/n_sites
 
@@ -150,7 +150,7 @@ plot.peak.loss.cdf = function(S1, S2=NULL, plotfile_type='pdf', verbose=T,
 	    adj=c(0,0/2), cex=9/12, col=2)
 
 	n_sites = length(S2$peak_tf_loss)
-	n_selected = sapply(1:length(S2$tf_loss_cutoff), function(i) 
+	n_selected = sapply(seq_along(S2$tf_loss_cutoff), function(i) 
 	    length(which(S2$peak_tf_loss >= 
 		S2$tf_loss_cutoff[i])))#closed interval
 
@@ -214,7 +214,7 @@ plot.peak.loss.cdf = function(S1, S2=NULL, plotfile_type='pdf', verbose=T,
     dev.off()
 
     if (verbose)
-	system(paste("open", out_file))
+	open_plotfile(out_file)
 
 #    cutoff_results
 }

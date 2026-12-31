@@ -48,7 +48,7 @@ set.tf <- function(S) {
 ### AHA - colnames are set before refseq is excised from the alignment?!?
     if (!is.null(S$tf_index)) {
         ## rename columns to indicate ancestral aa
-        colnames(S$aas_aln) <- sapply(1:ncol(S$aas_aln), function(i)
+        colnames(S$aas_aln) <- sapply(seq_len(ncol(S$aas_aln)), function(i)
             paste0(S$aas_aln[S$tf_index, i], i))
 
         ### go ahead and dotify matrix, compute tf loss, per timepoint, etc.

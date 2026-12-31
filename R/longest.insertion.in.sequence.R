@@ -8,7 +8,7 @@ longest.insertion.in.sequence <- function(aln_allcolumns,
     # can reuse the function longest.indel.in.sequence() to count the
     # insertions.
 
-    insert_sites <- sapply(1:ncol(aln_allcolumns), function(i)
+    insert_sites <- sapply(seq_len(ncol(aln_allcolumns)), function(i)
 	ifelse(aln_allcolumns[tf_index, i] == "-" & 
 	    aln_allcolumns[this_sequence, i] != "-", "-", "X" ) )
 

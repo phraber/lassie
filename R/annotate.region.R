@@ -48,7 +48,7 @@ annotate.region <- function(tf_loss_cutoff=NULL,
 
     if (!is.null(refseq_lut)) {
 
- 	for (x in 1:length(notes$txt)) {
+ 	for (x in seq_along(notes$txt)) {
 
  	    x_1 = NULL
 	    x_1 <- refseq_lut$aln[min(which(refseq_lut$l==notes$Lhs[x]))]
@@ -63,7 +63,7 @@ annotate.region <- function(tf_loss_cutoff=NULL,
         ### annotate text at top of plot here so we don't draw boxes over text
  	if (!is.null(notes$txt)) {
 
- 	    for (i in 1:length(notes$txt)) {
+ 	    for (i in seq_along(notes$txt)) {
 
  		l.xpos <- NULL
 		l.xpos = refseq_lut$aln[min(which(refseq_lut$l==notes$Lhs[i]))]

@@ -18,10 +18,10 @@ tabulate.variants <- function(seqs, sequence_multiplicity,
     if (nrow(seqs) == 0)
 	stop("ERROR in tabulate.variants(): no rows among sequences provided")
 
-#    aa_counts <- apply(seqs[1:nrow(seqs), ], 2, table)
+#    aa_counts <- apply(seqs[seq_len(nrow(seqs)), ], 2, table)
 #    aa_counts <- apply(seqs, 2, table)
 
-#    aas_sorted <- sapply(1:length(aa_counts), function(i) 
+#    aas_sorted <- sapply(seq_along(aa_counts), function(i) 
 #    	rev(sort(aa_counts[[names(aa_counts)[i]]])))
 #    aa_counts <- aas_sorted
 
@@ -33,7 +33,7 @@ tabulate.variants <- function(seqs, sequence_multiplicity,
 
 #    aa_counts <- apply(seqs, 2, table)
 
-        for (site in 1:ncol(seqs)) { # each selected site
+        for (site in seq_len(ncol(seqs))) { # each selected site
 
 #	    cat(paste0('\n', site, ' '))
 
@@ -45,8 +45,8 @@ tabulate.variants <- function(seqs, sequence_multiplicity,
 
     } else {
 
-        for (site in 1:ncol(seqs))
-            for (aa in 1:nrow(seqs)) 
+        for (site in seq_len(ncol(seqs)))
+            for (aa in seq_len(nrow(seqs))) 
                 variant_counts[seqs[aa, site], site] <- 
                     variant_counts[seqs[aa, site], site] + 
 		        sequence_multiplicity[aa]
@@ -54,7 +54,7 @@ tabulate.variants <- function(seqs, sequence_multiplicity,
     }
 
     if (omit_singletons)
-        for (aa in 1:nrow(variant_counts))
+        for (aa in seq_len(nrow(variant_counts)))
             variant_counts[aa, which(variant_counts[aa, ] < min_counts)] <- 0
 
     for (other_aa in c("X", "Z", "B", "*", "#", ".")) # excluding '.' should result

@@ -104,7 +104,7 @@ plot.swarmtools <- function(x, ...) {
 
 	if (!is.null(x$tf_loss_cutoff)) {
 
-	    n_selected = sapply(1:length(x$tf_loss_cutoff), function(i) 
+	    n_selected = sapply(seq_along(x$tf_loss_cutoff), function(i) 
 		length(which(x$peak_tf_loss >= x$tf_loss_cutoff[i]))) # closed interval
 
 	    p_selected = n_selected/n_sites

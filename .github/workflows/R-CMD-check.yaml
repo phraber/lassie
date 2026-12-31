@@ -1,0 +1,43 @@
+# Replaces .travis.yml: travis-ci.org shut down in 2021, so nothing has run
+# these tests since.  This installs the package and runs tests/testthat,
+# rather than a full `R CMD check`, which still reports pre-existing
+# documentation and S3-registration problems.
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        r-version: ['4.3.3', 'release']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ghostscript (weblogo needs it for raster output)
+        run: sudo apt-get update && sudo apt-get install -y ghostscript
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.r-version }}
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::testthat
+            any::binom
+            any::knitr
+
+      - name: Install package
+        run: R CMD INSTALL .
+
+      - name: Run tests
+        run: Rscript -e 'library(testthat); library(lassie); res <- test_dir("tests/testthat", stop_on_failure=TRUE, stop_on_warning=FALSE)'

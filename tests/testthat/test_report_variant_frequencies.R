@@ -12,18 +12,22 @@ rownames(test_aln) <- names(seqs)
 rm(seqs)
 
 test_that("plots with no errors", {
-    A <- lassie::swarmtools(aas_aln = test_aln, tf_loss_cutoff=80)
+    A <- suppressMessages(lassie::swarmtools(aas_aln = test_aln,
+                                             tf_loss_cutoff=80))
     # Don't save plot image (https://stackoverflow.com/a/24762900)
     pdf(file = NULL)
-    report.variant.frequencies(A)
-    dev.off()
+    on.exit(dev.off(), add = TRUE)
+    # NB: without an expectation, testthat 3e reports this block as an
+    # empty test and skips it, so the plotting code was never exercised.
+    expect_equal(report.variant.frequencies(A), 1)
 })
 
 test_that("plots with no errors for single-variant case", {
     # replace one site with a single AA, but different from the TF
     test_aln[2:nrow(test_aln), 2] <- "M"
-    A <- lassie::swarmtools(aas_aln = test_aln, tf_loss_cutoff=80)
+    A <- suppressMessages(lassie::swarmtools(aas_aln = test_aln,
+                                             tf_loss_cutoff=80))
     pdf(file = NULL)
-    report.variant.frequencies(A)
-    dev.off()
+    on.exit(dev.off(), add = TRUE)
+    expect_equal(report.variant.frequencies(A), 1)
 })

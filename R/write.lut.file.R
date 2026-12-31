@@ -7,7 +7,7 @@ write.lut.file <- function(refseq_vector) {
 
     sink(file=lut.file)
 
-    for (i in 1:length(refseq_vector)) {
+    for (i in seq_along(refseq_vector)) {
 
 	if (refseq_vector[i] != "-") # to do: define and use a gapchar variable
 	    l = l + 1

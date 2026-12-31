@@ -20,7 +20,7 @@ is.protein <- function(alignment_matrix) {
 #    us = 0
 #    ts = 0
 
-    for (i in 1:nrow(alignment_matrix)) {
+    for (i in seq_len(nrow(alignment_matrix))) {
         total = total + length(which(grepl("[A-Z0-9]", alignment_matrix[i, ], ignore.case=T)))
         digits = digits + length(which(grepl("[0-9]", alignment_matrix[i, ])))
         nts = nts + length(which(grepl("[ACGTUNRYWSMKDHBV]", alignment_matrix[i, ], ignore.case=T)))

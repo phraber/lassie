@@ -6,7 +6,7 @@ write.fasta.file <- function(filename, selected_sequences) {#, multiplicity) {
 
     outcome = file.create(filename)
 
-    for (i in 1:length(selected_sequences))
+    for (i in seq_along(selected_sequences))
 	cat(paste0(">", names(selected_sequences)[i], '\n',
 	    selected_sequences[i], '\n'), file=filename, append=T)
 

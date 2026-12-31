@@ -55,20 +55,20 @@ pngs2o <- function(x=NULL) {
             if (all(nchar(x) == 1))
                 x = seqinr::s2c(lassie::pngs2o(seqinr::c2s(x)))
             else
-                x = sapply(1:length(x), function(i) 
+                x = sapply(seq_along(x), function(i) 
                         lassie::pngs2o(x[i]))
         }
 
     } else if (is.matrix(x)) {
 
-        for (i in 1:nrow(x))
+        for (i in seq_len(nrow(x)))
             x[i, ] = seqinr::s2c(lassie::pngs2o(seqinr::c2s(x[i, ])))
 
 #        return ( x )
 
     } else if (is.list(x) & class(x) != "alignment") {
 
-        for (i in 1:length(x))
+        for (i in seq_along(x))
             if (class(x[[i]]) == "SeqFastaAA")
                 x[[i]] = pngs2o(x[[i]])
 

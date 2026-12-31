@@ -49,7 +49,7 @@ make.timepoint.logos <- function(x, sort_stacks=F, stacks_per_line=NULL,
         x$aln_concatamer <- x$aln_concatamer[, site.order]
 #        colnames(x$aln_concatamer) =  colnames(x$aln_concatamer)[site.order]
 
-        x$working_swarm$seq_concatamer <- sapply(1:nrow(x$aln_concatamer), function(i)
+        x$working_swarm$seq_concatamer <- sapply(seq_len(nrow(x$aln_concatamer)), function(i)
           seqinr::c2s(x$aln_concatamer[i,]) )
         names(x$working_swarm$seq_concatamer) <- rownames(x$aln_concatamer)
 
@@ -57,7 +57,7 @@ make.timepoint.logos <- function(x, sort_stacks=F, stacks_per_line=NULL,
             x$aln_concatamer[x$tf_index, ], as_logical=F)
         names(x$working_swarm$dot_concatamer) <- rownames(x$aln_concatamer)
 
-        x$working_swarm$dotseq_concatamer <- sapply(1:nrow(x$working_swarm$dot_concatamer), 
+        x$working_swarm$dotseq_concatamer <- sapply(seq_len(nrow(x$working_swarm$dot_concatamer)), 
 	    function(i) seqinr::c2s(x$working_swarm$dot_concatamer[i,]) )
         names(x$working_swarm$dotseq_concatamer) <- rownames(x$working_swarm$dot_concatamer)
 
@@ -88,7 +88,7 @@ make.timepoint.logos <- function(x, sort_stacks=F, stacks_per_line=NULL,
 	Ts = sort(unique(x$working_swarm$seq_times))
 	outfiles <- rep(NA, length(Ts))
 
-	for (i in 1:length(Ts)) {
+	for (i in seq_along(Ts)) {
 
 	    timepoint = Ts[i]
 

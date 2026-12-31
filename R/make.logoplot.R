@@ -16,17 +16,27 @@ make.logoplot <- function(selected_sites, working_swarm, included,
     if (!logo_format %in% c('png', 'png_print', 'eps', 'pdf', 'svg', 'jpeg'))
 	stop('ERROR in make.logoplot(): Invalid logo_format value')
 
-    my.weblogo <- NULL
-#    my.weblogo = try(system.file("python/weblogo-3.4", "weblogo", package="lassie", mustWork=T))
-    my.weblogo = try(system.file("python/weblogo-3.4-modified", "weblogo", package="lassie", mustWork=T))
+    # NB: system.file() returns "" when the file is absent, so the result is
+    # never NULL and wrapping it in try() only hid that.  Test for "" and
+    # fall back to an installed weblogo.
+    my.weblogo <- system.file("python/weblogo-3.4-modified", "weblogo",
+	package="lassie")
 
-    if (is.null(my.weblogo))
+    if (!nzchar(my.weblogo) || !file.exists(my.weblogo))
 	my.weblogo = Sys.which("weblogo")
 
-    if (my.weblogo == "") {
+    if (!nzchar(my.weblogo)) {
         message("ERROR: Cannot find 'weblogo' - please confirm that it is installed on this system.")
 	return ( NULL )
     }
+
+    # The bundled weblogo needs Ghostscript for the raster and pdf formats,
+    # and reports its absence on stderr without a non-zero exit status.
+    if (logo_format %in% c('png', 'png_print', 'pdf', 'jpeg') &&
+	!nzchar(Sys.which("gs")))
+	message(paste("NOTE: Ghostscript ('gs') was not found, so weblogo",
+	    "cannot write", logo_format, "output.  Install Ghostscript, or",
+	    "pass logo_format='eps' or 'svg'."))
 
     # x-axis labels
     site_string <- paste(gsub("^[A-Za-z-]", "", rownames(selected_sites)), 
@@ -68,49 +78,46 @@ make.logoplot <- function(selected_sites, working_swarm, included,
 
     fine_print = ""
 
-    result = 0
-
-    if (hide_xlabels) {
-        result = try(system2(my.weblogo, args=c(
-	    " --alphabet 'ACDEFGHIKLMNOPQRSTUVWYBJZX*-#.'",
-	    " --scale-width NO",
-	    " --stack-width ", stack_width,
-	    " --aspect-ratio ", aspect_ratio,
-	    " --composition 'none'",
-	    " --units 'probability'",
-	    " --errorbars NO --reverse-stacks NO",
-            " --fineprint '", fine_print, "'",
-	    " --format ", logo_format, 
-	    " --stacks-per-line ", stacks_per_line,
-	    ylab_string,
-	    " --xlabel ''", 
-	    " --annotate '", site_string, "'", color_option), 
-	    stdin = fasta_file, stdout = out_file))
-    } else {
-
-        result = try(system2(my.weblogo, args=c(
-	    " --alphabet 'ACDEFGHIKLMNOPQRSTUVWYBJZX*-#.'",
-	    " --scale-width NO",
-	    " --stack-width ", stack_width,
-	    " --aspect-ratio ", aspect_ratio,
-	    " --composition 'none'",
-	    " --units 'probability'",
-	    " --errorbars NO --reverse-stacks NO",
-            " --fineprint '", fine_print, "'",
-	    " --format ", logo_format, 
-	    " --stacks-per-line ", stacks_per_line,
-	    ylab_string,
-	    " --xlabel ''",
-	    " --annotate '", site_string, "'", color_option), 
-	    stdin = fasta_file, stdout=out_file))
-
-#	    " --xlabel '", paste(my_region, "site'"),
+    # NB: the two branches that used to be here passed identical arguments;
+    # site_string is already adjusted for hide_xlabels above.
+    weblogo_args <- c(
+	" --alphabet 'ACDEFGHIKLMNOPQRSTUVWYBJZX*-#.'",
+	" --scale-width NO",
+	" --stack-width ", stack_width,
+	" --aspect-ratio ", aspect_ratio,
+	" --composition 'none'",
+	" --units 'probability'",
+	" --errorbars NO --reverse-stacks NO",
+	" --fineprint '", fine_print, "'",
+	" --format ", logo_format,
+	" --stacks-per-line ", stacks_per_line,
+	ylab_string,
+	" --xlabel ''",
+	" --annotate '", site_string, "'", color_option)
 # TO DO: Pass xlabel and ylabel values
 
+    weblogo_stderr <- tempfile(fileext='.log')
+
+    result <- suppressWarnings(try(system2(my.weblogo, args=weblogo_args,
+	stdin = fasta_file, stdout = out_file, stderr = weblogo_stderr),
+	silent=TRUE))
+
+    # NB: result used to come from try() and was compared against 0, so a
+    # failure was reported as a try-error object and an empty output file
+    # was returned as if it were a logo.  weblogo can also fail while
+    # exiting 0 (e.g. no Ghostscript), hence the file size test.
+    weblogo_said <- if (file.exists(weblogo_stderr))
+	paste(readLines(weblogo_stderr, warn=FALSE), collapse="\n") else ""
+
+    if (inherits(result, "try-error") || !identical(as.integer(result), 0L) ||
+	!file.exists(out_file) || file.size(out_file) == 0) {
+
+	message(paste0("ERROR in make.logoplot(): weblogo failed",
+	    if (nzchar(weblogo_said)) paste0(":\n", weblogo_said) else "."))
+
+	return ( NULL )
     }
 
-    if (result != 0) 
-	message(result)
 
     return ( out_file )
 }
