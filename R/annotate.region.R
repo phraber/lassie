@@ -1,4 +1,5 @@
 #' @keywords internal
+#' @importFrom graphics abline legend mtext par rect text
 annotate.region <- function(tf_loss_cutoff=NULL, 
     refseq_lut=NULL, 
     ptid=NULL,

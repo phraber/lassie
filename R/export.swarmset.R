@@ -1,7 +1,6 @@
 #' Output full-length sequence text for all selected sequences in swarmset.
 #'
 #' @param x swarmset
-#' @param ... not currently used but could and should be soon
 #' @seealso \code{\link{swarmset}}
 #'
 #' @family swarmset methods
