@@ -1,4 +1,5 @@
 #' @keywords internal
+#' @importFrom utils read.csv write.table
 rewrite.custom.colors <- function(x, old_file) {
 
     if (class(x) != "swarmset")

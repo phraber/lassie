@@ -1,7 +1,6 @@
 #' List concatamers of selected sites for all working_swarm sequences in swarmset.
 #'
 #' @param x swarmset
-#' @param ... not currently used by could and should be soon
 #' @seealso \code{\link{swarmset}}
 #'
 #' @family swarmset methods

@@ -4,6 +4,8 @@
 #' @param ... plot options, parsed and passed to plot(): cex, xlab, ylab, pch, lwd, main, tcl, oma, mar, mgp, xlim, ylim.  Defaults are set but you can over-write them to customize plot appearance.
 #'
 #' @export
+#' @importFrom graphics axis par points segments text
+#' @importFrom stats ecdf
 plot.swarmtools <- function(x, ...) {
 
     dots = list(...)

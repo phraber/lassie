@@ -1,4 +1,7 @@
 #' @keywords internal
+#' @importFrom graphics abline barplot lines mtext points polygon
+#' @importFrom stats smooth.spline
+#' @importFrom utils head
 plot.variant.frequency <- function(site.freqs, site.counts, n_sequenced, 
                                    site_name, label_axes, conf_int,
                                    tf_loss_cutoff, tf_index, tf_aa,

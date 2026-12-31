@@ -1,4 +1,6 @@
 #' @keywords internal
+#' @importFrom graphics layout par
+#' @importFrom grDevices dev.off palette pdf postscript
 plot.tf.loss = function(S, 
     my_palette=NULL,
     plotfile_type='pdf',

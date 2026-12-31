@@ -1,4 +1,5 @@
 #' @keywords internal
+#' @importFrom graphics axis par segments text
 plot.tf.loss.vector <- function(tf_loss_vector, 
     peak_tf_loss,
     tf_loss_cutoff=NULL,
