@@ -1,4 +1,5 @@
 #' @keywords internal
+#' @importFrom utils read.table
 create.refseq.lut.from.file <- function(refseq_lut_file=NULL) {
 ### NOT DONE
     my_refseq_lut = NULL

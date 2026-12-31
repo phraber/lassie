@@ -1,4 +1,5 @@
 #' @keywords internal
+#' @importFrom graphics axis
 plot.tf.loss.matrix <- function(S,
     which_tf_loss_cutoff=1,
     verbose=F) {

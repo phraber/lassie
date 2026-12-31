@@ -8,8 +8,6 @@ export.swarmset(x)
 }
 \arguments{
 \item{x}{swarmset}
-
-\item{...}{not currently used but could and should be soon}
 }
 \description{
 Output full-length sequence text for all selected sequences in swarmset.
