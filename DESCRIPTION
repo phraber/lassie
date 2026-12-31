@@ -22,7 +22,11 @@ Depends:
 License: GPL-2
 LazyData: true
 Imports:
-    seqinr
+    seqinr,
+    graphics,
+    grDevices,
+    stats,
+    utils
 Suggests:
     knitr,
     devtools,

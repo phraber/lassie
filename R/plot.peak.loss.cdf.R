@@ -1,4 +1,7 @@
 #' @keywords internal
+#' @importFrom graphics axis legend mtext par points segments text
+#' @importFrom grDevices dev.off palette pdf postscript
+#' @importFrom stats ecdf
 plot.peak.loss.cdf = function(S1, S2=NULL, plotfile_type='pdf', verbose=T, 
     my_palette=NULL) {
 
