@@ -30,7 +30,9 @@ plot.tf.loss.matrix <- function(S,
 	    ptid=S$ptid, 
 	    region=S$region,
 	    refseq_lut=S$refseq_lut,
-	    show_marginal_annotation=(j==2 & !is.null(S$region) & 
+	    # NB: with && the grepl() is not reached when region is null;
+	    # with & it returns logical(0) and the condition has length zero.
+	    show_marginal_annotation=isTRUE(j==2 && !is.null(S$region) &&
 		grepl("^gp", S$region)), # THIS (j==2) IS ALSO AN ASSUMPTION
 #	    tf_loss_cutoff=tf_loss_cutoff, #=my_tf_loss_cutoff,
 	    my_timepoint=colnames(S$tf_loss)[j],

@@ -4,9 +4,8 @@ annotate.region <- function(tf_loss_cutoff=NULL,
     ptid=NULL,
     region=NULL,
     show_marginal_annotation=F,
+    notes=NULL,
     y_lim=NULL) {
-
-#x, notes=NULL, y_lim=NULL) {
 
     message("*** annotate.region ***\n")
 

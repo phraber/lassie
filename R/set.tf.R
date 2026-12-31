@@ -16,8 +16,11 @@ set.tf <- function(S) {
             S$tf_name = S$original_seqnames[which(grepl("TF", S$original_seqnames))]
         } else {
 
-            if (length(grepl("TF", rownames(S$aas_aln))) == 1) {
-                S$tf_index = which(rownames(S$aas_aln) == S$tf_name)
+            # NB: grepl() returns one logical per row, so length() of it is
+            # the number of rows, not the number of matches.
+            if (length(which(grepl("TF", rownames(S$aas_aln)))) == 1) {
+                S$tf_index = which(grepl("TF", rownames(S$aas_aln)))
+                S$tf_name = rownames(S$aas_aln)[S$tf_index]
             } else {
                 stop("ERROR: TF undefined.  To fix this, please specify its line number or name, or rename it to contain 'TF'.")
             }

@@ -21,7 +21,8 @@ print.swarmset <- function(x, ...) {
 	x$working_swarm$seq_concatamer[i], sep='\t'), '\n')
 
     ins <- which(x$working_swarm$is_included == T)
-    for (i in 2:length(ins))
+    # NB: 2:length(ins) counts down when only one sequence is included.
+    for (i in seq_along(ins)[-1])
 	cat(paste(names(x$working_swarm$dotseq_concatamer[ins[i]]), 
 	    x$working_swarm$dotseq_concatamer[ins[i]], sep='\t'), '\n')
 

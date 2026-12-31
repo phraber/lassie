@@ -19,7 +19,7 @@ compute.variant.frequency <- function(S, site, site_ns, tps_mult,
                          exclude=c("Z", "X", "%", "*", "#"))
 
     row.order <- order(as.numeric(gsub("[A-Z]", "", rownames(site_counts), ignore.case=T)))
-    site_counts = site_counts[row.order, ]
+    site_counts = site_counts[row.order, , drop = FALSE]
 
     site_totals <- apply(site_counts, 2, sum)
 

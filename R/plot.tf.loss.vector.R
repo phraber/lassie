@@ -56,7 +56,9 @@ my_lwd = fin[1]*72/(3/2*length(tf_loss_vector))
     axis(2, 100*c(0:4)/4, c("", "25", "", "75", ""), line=1/10, las=1,yaxt='s')
     axis(4, 100*c(0:4)/4, c("0", "", "50", "", ""), line=1/10, las=1, yaxt='s')
 
-    my.padj=ifelse(is.null(tf_loss_cutoff) & tf_loss_cutoff > 4/5, 1, 0)
+    # NB: tf_loss_cutoff is a percentage, 0-100.  When it is null,
+    # `is.null(x) & x > 80` evaluates to logical(0), not FALSE.
+    my.padj = if (!is.null(tf_loss_cutoff) && tf_loss_cutoff > 80) 1 else 0
 
     usr=par('usr')
 ## need to consider that usr[4] may be < usr[3]
